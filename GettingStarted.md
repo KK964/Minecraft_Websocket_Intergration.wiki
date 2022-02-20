@@ -1,5 +1,12 @@
 # Getting Started
 
+## Setting up the server
+
+1. Create a new Minecraft server running a version of Spigot
+   - currently only tested with 1.18.1
+2. Put the [Plugin](https://github.com/KK964/Minecraft_Websocket_Intergration/) in the server's plugins folder, and restart the server.
+3. Set up the config file in the server's plugins folder.
+
 ## Connecting to WebSocket Server
 
 1. Connect to the WebSocket Server
