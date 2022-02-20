@@ -28,3 +28,37 @@ Arguments:
    - **y** - `Y position of death`
    - **z** - `Z position of death`
 </details>
+
+<details>
+<summary>PlayerJoinEvent</summary>
+
+> This event is triggered when a player joins
+
+`Event PlayerJoinEvent ["PlayerName"]`
+
+Arguments:
+ - **[0]** - `Player who joined`
+</details>
+
+<details>
+<summary>PlayerQuitEvent</summary>
+
+> This event is triggered when a player leaves
+
+`Event PlayerQuitEvent ["PlayerName"]`
+
+Arguments:
+ - **[0]** - `Player who left`
+</details>
+
+<details>
+<summary>AsyncPlayerChatEvent</summary>
+
+> This event is triggered when a player chats
+
+`Event AsyncPlayerChatEvent ["PlayerName", "Message sent in chat"]`
+
+Arguments:
+ - **[0]** - `Player who left`
+ - **[1]** - `Message sent in chat`
+</details>
