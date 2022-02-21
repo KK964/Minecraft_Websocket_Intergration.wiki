@@ -52,11 +52,11 @@ In this guide, the following will be the flowchart of the actions:
 > WS Events
 >
 > - Get event ran
-> - Convert event data to Json, and store in variable
 > - Run WS Event-{event ran}
 
 > WS Event-{events}
 >
+> - Convert event data to Json
 > - Send message in twitch chat
 
 ### 1. MC WS Connected
@@ -74,20 +74,12 @@ This is where the magic starts!
 1. Make a sub action `File`->`Write to file`, select the file called `WS_Logs.txt`, and set it to append to the file, with the text `%date% %time% - WS Message: %message%`.
 2. Make a sub action `C#`->`Run C# code`
    - inside the C# window, add the following inside `Execute()`:
+   - [List of events](https://github.com/KK964/Minecraft_Websocket_Intergration/wiki/Events)
 
 ```cs
 var auth = ""; // Add your authentication token here
 string[] listeners = { // Add the events you want to listen to here
   "PlayerDeathEvent",
-  "PlayerJoinEvent",
-  "PlayerQuitEvent",
-  "PlayerChatEvent",
-  "PlayerDamageEvent",
-  "PlayerHealEvent" ,
-  "PlayerAdvancementDoneEvent",
-  "PlayerChangedWorldEvent",
-  "PlayerFoodChangeEvent",
-  "PlayerDamagePlayerEvent"
 };
 
 var msg = args["message"].ToString();
@@ -120,15 +112,11 @@ return true;
    - inside the C# window, add the following inside `Execute()`:
 
 ```cs
-// Add these at the top of your code
-// using Newtonsoft.Json;
-// using System.Collections.Generic;
 
 var ev = args["event"].ToString();
 var evRun = ev.Split(' ')[0];
 var unParsedJson = ev.Substring(evRun.Length);
-List<object> json = JsonConvert.DeserializeObject<List<object>>(unParsedJson);
-CPH.SetArgument("event-json", json);
+CPH.SetArgument("event-json", unParsedJson);
 CPH.RunAction("MC WS Event-" + evRun);
 return true;
 ```
@@ -142,13 +130,21 @@ return true;
 3. Example with PlayerDeathEvent: (making the action name `MC WS Event-PlayerDeathEvent`)
 
 ```cs
-// Add this at the top of your code
+// Add these at the top of your code
+// using Newtonsoft.Json;
+// using Newtonsoft.Json.Linq;
 // using System.Collections.Generic;
 
-List<object> json = args["event-json"];
+List<object> json = JsonConvert.DeserializeObject<List<object>>(args["event-json"].ToString());
 string player = json[0].ToString();
 string deathMessage = json[1].ToString();
-CPH.SendMessage(deathMessage);
+JObject location = (JObject) json[2];
+string world = location.Value<string>("world");
+double x = location.Value<double>("x");
+double y = location.Value<double>("y");
+double z = location.Value<double>("z");
+CPH.SendMessage(deathMessage); // ex: KK964 fell from a high place
+CPH.SendMessage(player + " died in " + world + ", at " + x + ", " + y + ", " + z); // KK964 died in world, at -9.5, 67, -9.5
 return true;
 ```
 
