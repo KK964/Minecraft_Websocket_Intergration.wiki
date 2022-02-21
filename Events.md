@@ -194,3 +194,50 @@ Arguments:
 - **[4]** - `Damager health`
 
 </details>
+
+<details>
+<summary>PlayerStatusChangeEvent</summary>
+
+> This event is triggered when one of the following changes:
+
+- Player is swimming / no longer swimming
+- Player is flying / no longer flying
+- Player is freezing / no longer freezing
+- Player is burning / no longer burning
+- Player is gliding / no longer gliding (elytra)
+
+`PlayerStatusChangeEvent ["PlayerName",{status},{oldStatus}]`
+
+Arguments:
+
+- **[0]** - `Player who changed status`
+- **[1]** - `New status`
+- **[2]** - `Old status`
+
+  - **status** - `{"isSwimming":bool,"isFreezing":bool,"isBurning":bool,"isFlying":bool,"isGliding":bool}`
+
+</details>
+
+<details>
+<summary>PlayerMoveEvent</summary>
+
+> This event is triggered when a player moves (only when the block changes)
+
+`PlayerMoveEvent ["PlayerName",{location},{oldLocation},"BlockStandingIn","BlockStandingOn"]`
+
+Arguments:
+
+- **[0]** - `Player who moved`
+- **[1]** - `New location`
+  - **world** - `World moved in`
+  - **x** - `X position of new location`
+  - **y** - `Y position of new location`
+  - **z** - `Z position of new location`
+- **[2]** - `Old location`
+  - See above for location arguments
+- **[3]** - `Block standing in`
+  - Material name, ex: `air`, `stone`, `dirt`
+- **[4]** - `Block standing on`
+  - See above for block arguments
+
+</details>
