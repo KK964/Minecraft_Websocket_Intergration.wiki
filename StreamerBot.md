@@ -86,13 +86,16 @@ var msg = args["message"].ToString();
 
 if (msg.StartsWith("Authentication needed")) {
   // Send authentication message
-  CPH.WebsocketSend("Bearer " + auth);
+  // Set connection to the 0-based index of your Minecraft websocket client.
+  CPH.WebsocketSend("Bearer " + auth, connection: 0);
   return true;
 }
 if (msg.StartsWith("Authentication not required") || msg.StartsWith("Successfully Authenticated")) {
   // Subscribe to events
   var listenString = "Listen " + String.Join("\nListen ", listeners);
-  CPH.WebsocketSend(listenString);
+
+  // Set connection to the 0-based index of your Minecraft websocket client.
+  CPH.WebsocketSend(listenString, connection: 0);
   return true;
 }
 
@@ -166,7 +169,8 @@ msg = msg.Replace("\"", "");
 
 var user = args["user"].ToString();
 
-CPH.WebsocketSend("Command say ["+user+"] " + msg);
+// Set connection to the 0-based index of your Minecraft websocket client.
+CPH.WebsocketSend("Command say ["+user+"] " + msg, connection: 0); 
 return true;
 ```
 
