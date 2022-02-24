@@ -77,12 +77,12 @@ This is where the magic starts!
    - [List of events](https://github.com/KK964/Minecraft_Websocket_Intergration/wiki/Events)
 
 ```cs
-var auth = ""; // Add your authentication token here
+string auth = ""; // Add your authentication token here
 string[] listeners = { // Add the events you want to listen to here
   "PlayerDeathEvent",
 };
 
-var msg = args["message"].ToString();
+string msg = args["message"].ToString();
 
 if (msg.StartsWith("Authentication needed")) {
   // Send authentication message
@@ -91,7 +91,7 @@ if (msg.StartsWith("Authentication needed")) {
 }
 if (msg.StartsWith("Authentication not required") || msg.StartsWith("Successfully Authenticated")) {
   // Subscribe to events
-  var listenString = "Listen " + String.Join("\nListen ", listeners);
+  string listenString = "Listen " + String.Join("\nListen ", listeners);
   CPH.WebsocketSend(listenString);
   return true;
 }
@@ -113,9 +113,9 @@ return true;
 
 ```cs
 
-var ev = args["event"].ToString();
-var evRun = ev.Split(' ')[0];
-var unParsedJson = ev.Substring(evRun.Length);
+string ev = args["event"].ToString();
+string evRun = ev.Split(' ')[0];
+string unParsedJson = ev.Substring(evRun.Length);
 CPH.SetArgument("event-json", unParsedJson);
 CPH.RunAction("MC WS Event-" + evRun);
 return true;
@@ -130,22 +130,44 @@ return true;
 3. Example with PlayerDeathEvent: (making the action name `MC WS Event-PlayerDeathEvent`)
 
 ```cs
-// Add these at the top of your code
-// using Newtonsoft.Json;
-// using Newtonsoft.Json.Linq;
-// using System.Collections.Generic;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using System.Collections.Generic;
 
-List<object> json = JsonConvert.DeserializeObject<List<object>>(args["event-json"].ToString());
-string player = json[0].ToString();
-string deathMessage = json[1].ToString();
-JObject location = (JObject) json[2];
-string world = location.Value<string>("world");
-double x = location.Value<double>("x");
-double y = location.Value<double>("y");
-double z = location.Value<double>("z");
-CPH.SendMessage(deathMessage); // ex: KK964 fell from a high place
-CPH.SendMessage(player + " died in " + world + ", at " + x + ", " + y + ", " + z); // KK964 died in world, at -9.5, 67, -9.5
-return true;
+public class CPHInline
+{
+
+  public class Player
+  {
+    public string username { get; set; }
+    public string uuid { get; set; }
+  }
+
+  public class Location
+  {
+    public string world { get; set; }
+    public double x { get; set; }
+    public double y { get; set; }
+    public double z { get; set; }
+  }
+
+  public class Death
+  {
+    public Player player { get; set; }
+    public string deathMessage { get; set; }
+    public Location location { get; set; }
+  }
+
+  public bool Execute()
+  {
+    Death death = JsonConvert.DeserializeObject<Death>(args["event-json"].ToString());
+    Player player = death.player;
+    Location location = death.location;
+    CPH.SendMessage(death.deathMessage);
+    CPH.SendMessage(player.username + " died in " + location.world + ", at " + location.x + ", " + location.y + ", " + location.z);
+    return true;
+  }
+}
 ```
 
 ## Forwarding Twitch Chat to Minecraft Chat
@@ -159,12 +181,12 @@ return true;
    - inside the C# window, add the following inside `Execute()`:
 
 ```cs
-var msg = args["message"].ToString();
+string msg = args["message"].ToString();
 // Make sure to remove bad characters from the message, if you don't, users can break out of tellraw, and other commands
 msg = msg.Replace("\\", "");
 msg = msg.Replace("\"", "");
 
-var user = args["user"].ToString();
+string user = args["user"].ToString();
 
 CPH.WebsocketSend("Command say ["+user+"] " + msg);
 return true;

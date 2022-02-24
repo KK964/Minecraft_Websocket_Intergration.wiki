@@ -12,17 +12,33 @@
 
 ## List of Events, and arguments
 
-> Events are formatted like `Event <EventName> <JsonArray of arguments>`
+> Events are formatted like `Event <EventName> <Json Object of arguments>`
 >
-> - Example: `Event PlayerDeathEvent ["PlayerName","PlayerName died from falling", {"world":"world","x":1000,"y":20,"z":20}]`
-> - Text wrapped with `""` is used to represent a string
->   - Example: `"PlayerName"` is a string representing the player name
-> - Text not wrapped with anything is used to represent a number
->   - Example: `1000` is a number representing 1000, and `HealthRemaining` is a number representing the remaining health
-> - Text wrapped with `{}` is used to represent a Json object
->   - Example: `{"world":"world","x":1000,"y":20,"z":20}` is a Json object representing the world, x, y, and z coordinates
-> - Text wrapped with `[]` is used to represent a Json array
->   - Example: `["PlayerName","PlayerName died from falling",{"world":"world","x":1000,"y":20,"z":20}]` is a Json array representing the player name, the death message, and the world, x, y, and z coordinates
+> - Example: `Event PlayerDeathEvent {"player":{"username":"KK964", "uuid":"793b1b35-18ba-419c-b735-024b63d24715"}, "message":"KK964 died of a heart attack", "location":{"world":"world", "x":-9.5, "y":67, "z":-9.5}}`
+
+---
+
+**Unchanging arguments:**
+
+These arguments are formatted the same for all events. In event descriptions it will just be labeled as `"<key>": <Player`,`Location`,`Block>`
+
+- <a name="player" href="#player">**Player**:</a>
+  - **username**: The username of the player
+  - **uuid**: The UUID of the player
+- <a name="location" href="#location">**Location**:</a>
+  - **world**: The world the event is in
+  - **x**: The x coordinate of event
+  - **y**: The y coordinate of event
+  - **z**: The z coordinate of event
+- <a name="block" href="#block">**Block**:</a>
+  - **x**: The x coordinate of the block
+  - **y**: The y coordinate of the block
+  - **z**: The z coordinate of the block
+  - **type**: The type of block, ex: `stone`
+
+[player]: #player
+[location object]: #location
+[block object]: #block
 
 <!--
 <details>
@@ -30,35 +46,31 @@
 
 > This event is triggered when
 
-`Event Name []`
+`Event Name {}`
 
 Arguments:
 
-- **[0]** - `description`
+- **** -
 
 </details>
 -->
 
-## Player Events
-
 ---
+
+## <a name="player-events"></a>Player Events
 
 <details>
 <summary>PlayerDeathEvent</summary>
 
 > This event is triggered when a player dies
 
-`Event PlayerDeathEvent ["PlayerName","PlayerName died from falling",{"world":"world","x":1000,"y":20,"z":20}]`
+`Event PlayerDeathEvent {"player": Player, "message": String, "location": Location}`
 
 Arguments:
 
-- **[0]** - `Player who died`
-- **[1]** - `Cause of death`
-- **[2]** - `Location of death`
-  - **world** - `World died in`
-  - **x** - `X position of death`
-  - **y** - `Y position of death`
-  - **z** - `Z position of death`
+- **player** - The [Player](player) that died
+- **message** - The death message
+- **location** - The [Location](location) of the death
 
 </details>
 
@@ -67,11 +79,11 @@ Arguments:
 
 > This event is triggered when a player joins
 
-`Event PlayerJoinEvent ["PlayerName"]`
+`Event PlayerJoinEvent {"player": Player}`
 
 Arguments:
 
-- **[0]** - `Player who joined`
+- **player** - The [Player](player) that joined
 
 </details>
 
@@ -80,11 +92,11 @@ Arguments:
 
 > This event is triggered when a player leaves
 
-`Event PlayerQuitEvent ["PlayerName"]`
+`Event PlayerQuitEvent {"player": Player}`
 
 Arguments:
 
-- **[0]** - `Player who left`
+- **player** - The [Player](player) that left
 
 </details>
 
@@ -93,12 +105,12 @@ Arguments:
 
 > This event is triggered when a player chats
 
-`Event PlayerChatEvent ["PlayerName","Message sent in chat"]`
+`Event PlayerChatEvent {"player": Player, "message": String}`
 
 Arguments:
 
-- **[0]** - `Player who sent the message`
-- **[1]** - `Message sent in chat`
+- **player** - The [Player](player) that sent the message
+- **message** - The message that was sent
 
 </details>
 
@@ -107,14 +119,14 @@ Arguments:
 
 > This event is triggered when a player takes damage
 
-`Event PlayerDamageEvent ["PlayerName",damageTaken,remainingHealth,"causeOfDamage"]`
+`Event PlayerDamageEvent {"player": Player, "damage": Number, "health": Number, "cause": String}`
 
 Arguments:
 
-- **[0]** - `Player who was damaged`
-- **[1]** - `Damage taken`
-- **[2]** - `Remaining health`
-- **[3]** - `Cause of damage` [List of causes](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html)
+- **player** - The [Player](player) that took damage
+- **damage** - The amount of damage that was taken
+- **health** - The amount of health the player has left
+- **cause** - The cause of the damage [List of causes](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html)
 
 </details>
 
@@ -123,14 +135,14 @@ Arguments:
 
 > This event is triggered when a player regains health
 
-`Event PlayerHealEvent ["PlayerName",healthRegained,newHealth]`
+`Event PlayerHealEvent {"player": Player, "regained": Number, "health": Number, "cause": String}`
 
 Arguments:
 
-- **[0]** - `Player who regained health`
-- **[1]** - `Damage taken`
-- **[2]** - `Remaining health`
-- **[3]** - `Cause of regeneration` [List of causes](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityRegainHealthEvent.RegainReason.html)
+- **player** - The [Player](player) that was healed
+- **regained** - The amount of health that was regained
+- **health** - The amount of health the player has
+- **cause** - The cause of the regeneration [List of causes](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityRegainHealthEvent.RegainReason.html)
 
 </details>
 
@@ -139,12 +151,12 @@ Arguments:
 
 > This event is triggered when a player completes an advancement
 
-`Event PlayerAdvancementDoneEvent ["PlayerName","AdvancementName"]`
+`Event PlayerAdvancementDoneEvent {"player": Player, "advancement": String}`
 
 Arguments:
 
-- **[0]** - `Player who completed the advancement`
-- **[1]** - `Advancement name` [List of advancements](https://minecraft.fandom.com/wiki/Advancement)
+- **player** - The [Player](player) that completed the advancement
+- **advancement** - The advancement completed [List of advancements](https://minecraft.fandom.com/wiki/Advancement)
 
 </details>
 
@@ -153,13 +165,13 @@ Arguments:
 
 > This event is triggered when a player changes worlds
 
-`Event Name ["PlayerName","NewWorld","OldWorld"]`
+`Event Name {"player": Player, "world": String, "fromWorld": String}`
 
 Arguments:
 
-- **[0]** - `Player who changed worlds`
-- **[1]** - `New world`
-- **[2]** - `Old world`
+- **player** - The [Player](player) that changed worlds
+- **world** - The world the player changed to
+- **fromWorld** - The world the player changed from
 
 </details>
 
@@ -168,13 +180,13 @@ Arguments:
 
 > This event is triggered when a players food level changes
 
-`Event Name ["PlayerName",foodLevel,saturation]`
+`Event Name {"player": Player, "food": Number, "saturation": Number}`
 
 Arguments:
 
-- **[0]** - `Player who's food level changed`
-- **[1]** - `Food level`
-- **[2]** - `Saturation`
+- **player** - The [Player](player) that changed food level
+- **food** - New food level
+- **saturation**? - The current saturation level, may not be returned if version is below 1.16
 
 </details>
 
@@ -183,15 +195,15 @@ Arguments:
 
 > This event is triggered when a player damages another player
 
-`Event Name ["PlayerName","Damager",damage,remainingHealth,damagerHealth]`
+`Event Name {"player": Player, "damager": Player, "damage": Number, "health": Number, "damagerHealth": Number}`
 
 Arguments:
 
-- **[0]** - `Player who took damage`
-- **[1]** - `Player who did the damage`
-- **[2]** - `Damage taken`
-- **[3]** - `Remaining health`
-- **[4]** - `Damager health`
+- **player** - Player that was damaged
+- **damager** - Player that damaged the player
+- **damage** - Amount of damage that was dealt
+- **health** - The amount of health the player has left
+- **damagerHealth** - The amount of health the damager has left
 
 </details>
 
@@ -206,15 +218,16 @@ Arguments:
 - Player is burning / no longer burning
 - Player is gliding / no longer gliding (elytra)
 
-`PlayerStatusChangeEvent ["PlayerName",{status},{oldStatus}]`
+`PlayerStatusChangeEvent {"player": Player, "status": Status, "oldStatus": Status}`
 
 Arguments:
 
-- **[0]** - `Player who changed status`
-- **[1]** - `New status`
-- **[2]** - `Old status`
+- **player** - The [Player](player) that changed status
+- **status** - The new status
+- **oldStatus** - The old status
 
-  - **status** - `{"isSwimming":bool,"isFreezing":bool,"isBurning":bool,"isFlying":bool,"isGliding":bool}`
+> - **status** - `{"isSwimming":bool,"isFreezing":bool,"isBurning":bool,"isFlying":bool,"isGliding":bool}`
+>   - **isFreezing** - may not be returned if version is below 1.18
 
 </details>
 
@@ -223,21 +236,29 @@ Arguments:
 
 > This event is triggered when a player moves (only when the block changes)
 
-`PlayerMoveEvent ["PlayerName",{location},{oldLocation},"BlockStandingIn","BlockStandingOn"]`
+`PlayerMoveEvent {"player": Player, "location": Location, "fromLocation": Location, "block": Block, "standingOn": Block}`
 
 Arguments:
 
-- **[0]** - `Player who moved`
-- **[1]** - `New location`
-  - **world** - `World moved in`
-  - **x** - `X position of new location`
-  - **y** - `Y position of new location`
-  - **z** - `Z position of new location`
-- **[2]** - `Old location`
-  - See above for location arguments
-- **[3]** - `Block standing in`
-  - Material name, ex: `air`, `stone`, `dirt`
-- **[4]** - `Block standing on`
-  - See above for block arguments
+- **player** - The [Player](player) that moved
+- **location** - The [Location](location) the player moved to
+- **fromLocation** - The [Location](location) the player moved from
+- **block** - The [Block](block) the players feet are in
+- **standingOn** - The [Block](block) the player is standing on
+
+</details>
+
+<details>
+<summary>PlayerExpChangeEvent</summary>
+
+> This event is triggered when a player gains or loses experience
+
+`Event PlayerExpChangeEvent {"player": Player, "change": Number, "xp": Number}`
+
+Arguments:
+
+- **player** - The [Player](player) that gained or lost experience
+- **change** - The amount of experience gained or lost
+- **xp** - The amount of experience the player has
 
 </details>
