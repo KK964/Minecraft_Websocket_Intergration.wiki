@@ -68,9 +68,9 @@ Arguments:
 
 Arguments:
 
-- **player** - The [Player](player) that died
+- **player** - The [Player][player] that died
 - **message** - The death message
-- **location** - The [Location](location) of the death
+- **location** - The [Location][location] of the death
 
 </details>
 
@@ -83,7 +83,7 @@ Arguments:
 
 Arguments:
 
-- **player** - The [Player](player) that joined
+- **player** - The [Player][player] that joined
 
 </details>
 
@@ -96,7 +96,7 @@ Arguments:
 
 Arguments:
 
-- **player** - The [Player](player) that left
+- **player** - The [Player][player] that left
 
 </details>
 
@@ -109,7 +109,7 @@ Arguments:
 
 Arguments:
 
-- **player** - The [Player](player) that sent the message
+- **player** - The [Player][player] that sent the message
 - **message** - The message that was sent
 
 </details>
@@ -123,7 +123,7 @@ Arguments:
 
 Arguments:
 
-- **player** - The [Player](player) that took damage
+- **player** - The [Player][player] that took damage
 - **damage** - The amount of damage that was taken
 - **health** - The amount of health the player has left
 - **cause** - The cause of the damage [List of causes](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityDamageEvent.DamageCause.html)
@@ -139,7 +139,7 @@ Arguments:
 
 Arguments:
 
-- **player** - The [Player](player) that was healed
+- **player** - The [Player][player] that was healed
 - **regained** - The amount of health that was regained
 - **health** - The amount of health the player has
 - **cause** - The cause of the regeneration [List of causes](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/event/entity/EntityRegainHealthEvent.RegainReason.html)
@@ -155,7 +155,7 @@ Arguments:
 
 Arguments:
 
-- **player** - The [Player](player) that completed the advancement
+- **player** - The [Player][player] that completed the advancement
 - **advancement** - The advancement completed [List of advancements](https://minecraft.fandom.com/wiki/Advancement)
 
 </details>
@@ -169,7 +169,7 @@ Arguments:
 
 Arguments:
 
-- **player** - The [Player](player) that changed worlds
+- **player** - The [Player][player] that changed worlds
 - **world** - The world the player changed to
 - **fromWorld** - The world the player changed from
 
@@ -184,7 +184,7 @@ Arguments:
 
 Arguments:
 
-- **player** - The [Player](player) that changed food level
+- **player** - The [Player][player] that changed food level
 - **food** - New food level
 - **saturation**? - The current saturation level, may not be returned if version is below 1.16
 
@@ -222,7 +222,7 @@ Arguments:
 
 Arguments:
 
-- **player** - The [Player](player) that changed status
+- **player** - The [Player][player] that changed status
 - **status** - The new status
 - **oldStatus** - The old status
 
@@ -240,11 +240,11 @@ Arguments:
 
 Arguments:
 
-- **player** - The [Player](player) that moved
-- **location** - The [Location](location) the player moved to
-- **fromLocation** - The [Location](location) the player moved from
-- **block** - The [Block](block) the players feet are in
-- **standingOn** - The [Block](block) the player is standing on
+- **player** - The [Player][player] that moved
+- **location** - The [Location][location] the player moved to
+- **fromLocation** - The [Location][location] the player moved from
+- **block** - The [Block][block] the players feet are in
+- **standingOn** - The [Block][block] the player is standing on
 
 </details>
 
@@ -257,7 +257,7 @@ Arguments:
 
 Arguments:
 
-- **player** - The [Player](player) that gained or lost experience
+- **player** - The [Player][player] that gained or lost experience
 - **change** - The amount of experience gained or lost
 - **xp** - The amount of experience the player has
 
