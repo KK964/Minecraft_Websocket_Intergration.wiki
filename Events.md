@@ -253,12 +253,14 @@ Arguments:
 
 > This event is triggered when a player gains or loses experience
 
-`Event PlayerExpChangeEvent {"player": Player, "change": Number, "xp": Number}`
+`Event PlayerExpChangeEvent {"player": Player, "level": Number, "oldLevel": Number, "xp": Number, "neededToLevelUp": Number}`
 
 Arguments:
 
 - **player** - The [Player][player] that gained or lost experience
-- **change** - The amount of experience gained or lost
-- **xp** - The amount of experience the player has
+- **level** - The amount of experience the player has
+- **oldLevel** - The amount of experience the player had
+- **xp** - The amount of experience points total
+- **neededToLevelUp** - The amount of experience points needed to level up
 
 </details>
