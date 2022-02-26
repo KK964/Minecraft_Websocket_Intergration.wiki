@@ -20,7 +20,7 @@
 
 **Unchanging arguments:**
 
-These arguments are formatted the same for all events. In event descriptions it will just be labeled as `"<key>": <Player`,`Location`,`Block>`
+These arguments are formatted the same for all events. In event descriptions it will just be labeled as `"<key>": <Player`,`Location`,`Block`,`Entity>`
 
 - <a name="player" href="#player">**Player**:</a>
   - **username**: The username of the player
@@ -35,10 +35,15 @@ These arguments are formatted the same for all events. In event descriptions it 
   - **y**: The y coordinate of the block
   - **z**: The z coordinate of the block
   - **type**: The type of block, ex: `stone`
+- <a name="entity" href="#entity">**Entity**:</a>
+  - **type**: The type of entity, ex: `creeper`
+  - **name**: The name of the entity
+  - **location**: The [location][location] of the entity
 
 [player]: #player
-[location object]: #location
-[block object]: #block
+[location]: #location
+[block]: #block
+[entity]: #entity
 
 <!--
 <details>
@@ -262,5 +267,64 @@ Arguments:
 - **oldLevel** - The amount of experience the player had
 - **xp** - The amount of experience points total
 - **neededToLevelUp** - The amount of experience points needed to level up
+
+</details>
+
+<details>
+<summary>EventName</summary>
+
+> This event is triggered when
+
+`Event Name {}`
+
+Arguments:
+
+- \*\*\*\* -
+
+</details>
+
+<details>
+<summary>PlayerKillEntityEvent</summary>
+
+> This event is triggered when a player kills an entity
+
+`Event PlayerKillEntityEvent {"player": Player, "entity": Entity}`
+
+Arguments:
+
+- **player** - The [Player][player] that killed the entity
+- **entity** - The [Entity][entity] that was killed
+
+</details>
+
+---
+
+## <a name="world-events"></a>World Events
+
+<details>
+<summary>BlockPlaceEvent</summary>
+
+> This event is triggered when a player places a block
+
+`Event BlockPlaceEvent {"player": Player, "block": Block}`
+
+Arguments:
+
+- **player** - The [Player][player] that placed the block
+- **block** - The [Block][block] that was placed
+
+</details>
+
+<details>
+<summary>BlockBreakEvent</summary>
+
+> This event is triggered when a player breaks a block
+
+`Event BlockBreakEvent {"player": Player, "block": Block}`
+
+Arguments:
+
+- **player** - The [Player][player] that broke the block
+- **block** - The [Block][block] that was broken
 
 </details>
