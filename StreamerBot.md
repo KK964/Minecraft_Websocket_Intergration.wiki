@@ -157,7 +157,7 @@ public class CPHInline
   public class Death
   {
     public Player player { get; set; }
-    public string deathMessage { get; set; }
+    public string message { get; set; }
     public Location location { get; set; }
   }
 
@@ -166,7 +166,7 @@ public class CPHInline
     Death death = JsonConvert.DeserializeObject<Death>(args["event-json"].ToString());
     Player player = death.player;
     Location location = death.location;
-    CPH.SendMessage(death.deathMessage);
+    CPH.SendMessage(death.message);
     CPH.SendMessage(player.username + " died in " + location.world + ", at " + location.x + ", " + location.y + ", " + location.z);
     return true;
   }
