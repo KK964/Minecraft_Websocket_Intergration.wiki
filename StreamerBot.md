@@ -6,194 +6,67 @@ For setting up the Minecraft server, please see the [Getting Started](https://gi
 
 ---
 
----
+# Video Guide:
+[![Video Guide](./images//MCWSThumbnail.png)](https://youtu.be/UHFVpDVwuIw)
 
-## 1. Setting up default actions
+<sup>
+  <sub>Click me ^</sub>
+</sup>
 
-1. Inside Streamer.bot, navigate to the `Actions` tab.
-2. Right click on the `Actions` tab and select `Add`.
-3. Create a group for the action called `Minecraft Websocket`.
-4. Name the action `MC WS Connected`.
-5. Then press `Ok`.
-6. Add 2 more actions to the group, called `MC WS Disconnected` and `MC WS Message`.
 
-## 2. Connecting to the WebSocket Server
+## 1. Connecting to the WebSocket Server
 
 1. Inside Streamer.bot, navigate to the `Servers/Clients` tab.
 2. Click the sub-tab `Websocket Clients`.
 3. Inside the window, add a new Host, by right-clicking and pressing `Add`.
 4. Inside the popup window, set the `Name` to `Minecraft WebSocket Server`.
 5. Inside the popup window, set the `Host` to `ws://`{localhost}`:`{8887}. (please replace `{localhost}` with your host, and `{8887}` with your port number)
-6. Set the Action Connected to `MC WS Connected`.
-7. Set the Action Disconnected to `MC WS Disconnected`.
-8. Set the Action Message to `MC WS Message`.
 9. Click `Ok`.
+> You will be changing message actions later. Don't worry!
 
-## 3. Setting up Actions
+## 2. Setting up Actions
 
-In this guide, the following will be the flowchart of the actions:
+In this guide, you will be setting up the 'basics' of connecting to the WebSocket server, listening to events, and sending commands.
+> If this sounds like a lot, don't worry! 99% of this is already done for you!
 
-**Example workflow:**
+---
 
-> WS Connect
->
-> - Log to file
+[Actions Download](https://cdn.discordapp.com/attachments/947786720458465320/992424873337041006/SB_MC_Integration_Getting_Started.txt)
 
-> WS Message
->
-> - Authenticate
-> - Subscribe to events
-> - Send events to WS Events
+1. Import the actions above.
+2. Navigate to the `MC WS Message` action, you should see the following:
 
-> WS Disconnect
->
-> - Log to file
+![Sub Actions](./images/SubActions.png)
 
-> WS Events
->
-> - Get event ran
-> - Run WS Event-{event ran}
+3. If you have a authentication token on the server, you need to change the %authenticationBearerToken% to the token.
 
-> WS Event-{events}
->
-> - Convert event data to Json
-> - Send message in twitch chat
+![Auth Bearer Token](./images/AuthBearerToken.PNG)
 
-### 1. MC WS Connected
+4. Go back to the `Websocket Clients` tab, and edit the `Minecraft WebSocket Server` client. Change the `Message` to the `MC WS Message` action.
 
-1. Make a sub action `File`->`Write to file`, make a new file called `WS_Logs.txt`, and set it to append to the file, with the text `%date% %time% - WS Connected`.
+![Websocket Client Message](./images/WSMessage.PNG)
 
-### 2. MC WS Disconnected
+5. Connect the websocket client to the server.
 
-1. Make a sub action `File`->`Write to file`, select the file called `WS_Logs.txt`, and set it to append to the file, with the text `%date% %time% - WS Disconnected`.
+## 3. Setting up events
 
-### 3. MC WS Message
+1. Create a new action named `MC WS Event-{event name}`. [Events List](https://github.com/KK964/Minecraft_Websocket_Intergration/wiki/Events)
+2. Add any sub-actions you want to the action.
 
-This is where the magic starts!
+## 4. Sending Commands
 
-1. Make a sub action `File`->`Write to file`, select the file called `WS_Logs.txt`, and set it to append to the file, with the text `%date% %time% - WS Message: %message%`.
-2. Make a sub action `C#`->`Run C# code`
-   - inside the C# window, add the following inside `Execute()`:
-   - [List of events](https://github.com/KK964/Minecraft_Websocket_Intergration/wiki/Events)
+You have 2 ways to send commands to the server.
 
-```cs
-string auth = ""; // Add your authentication token here
-string[] listeners = { // Add the events you want to listen to here
-  "PlayerDeathEvent",
-};
+C#:
+  
+  ```c#
+  CPH.WebsocketSend("Command {command}");
+  ```
 
-string msg = args["message"].ToString();
+Sub-Actions:
 
-if (msg.StartsWith("Authentication needed")) {
-  // Send authentication message
-  // Set connection to the 0-based index of your Minecraft websocket client.
-  CPH.WebsocketSend("Bearer " + auth, connection: 0);
-  return true;
-}
-if (msg.StartsWith("Authentication not required") || msg.StartsWith("Successfully Authenticated")) {
-  // Subscribe to events
-  string listenString = "Listen " + String.Join("\nListen ", listeners);
+1. Define a variable named `cmd` and set it to the command you want to send.
+2. Add a C# Method subaction, and call `MC WS Message Handler`, and set the method to `SendCommand`.
 
-  // Set connection to the 0-based index of your Minecraft websocket client.
-  CPH.WebsocketSend(listenString, connection: 0);
-  return true;
-}
 
-if (msg.StartsWith("Event ")) {
-  // Event received
-  CPH.SetArgument("event", msg.Substring("Event ".Length));
-  CPH.RunAction("MC WS Event Handler");
-}
-return true;
-```
-
-3. This will handle all messages between the server and the client.
-
-### 4. MC WS Event Handler
-
-1. Make a sub action `C#`->`Run C# code`
-   - inside the C# window, add the following inside `Execute()`:
-
-```cs
-
-string ev = args["event"].ToString();
-string evRun = ev.Split(' ')[0];
-string unParsedJson = ev.Substring(evRun.Length);
-CPH.SetArgument("event-json", unParsedJson);
-CPH.RunAction("MC WS Event-" + evRun);
-return true;
-```
-
-2. This will forward the event to the correct action.
-
-### 5. MC WS Event-{event ran}
-
-1. Replace `{event ran}` with the event name you want to handle.
-2. Handle the event
-3. Example with PlayerDeathEvent: (making the action name `MC WS Event-PlayerDeathEvent`)
-
-```cs
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-using System.Collections.Generic;
-
-public class CPHInline
-{
-
-  public class Player
-  {
-    public string username { get; set; }
-    public string uuid { get; set; }
-  }
-
-  public class Location
-  {
-    public string world { get; set; }
-    public double x { get; set; }
-    public double y { get; set; }
-    public double z { get; set; }
-  }
-
-  public class Death
-  {
-    public Player player { get; set; }
-    public string deathMessage { get; set; }
-    public Location location { get; set; }
-  }
-
-  public bool Execute()
-  {
-    Death death = JsonConvert.DeserializeObject<Death>(args["event-json"].ToString());
-    Player player = death.player;
-    Location location = death.location;
-    CPH.SendMessage(death.deathMessage);
-    CPH.SendMessage(player.username + " died in " + location.world + ", at " + location.x + ", " + location.y + ", " + location.z);
-    return true;
-  }
-}
-```
-
-## Forwarding Twitch Chat to Minecraft Chat
-
-1. Inside Streamer.bot, navigate to the `Actions` tab.
-2. Make an action called `Forward Twitch Chat to Minecraft Chat`.
-3. Navigate to the `Settings`->`Events` tab.
-4. Set `Chat Message` to `Forward Twitch Chat to Minecraft Chat`.
-5. Go back to the `Forward Twitch Chat to Minecraft Chat` action.
-6. Make a sub action `C#`->`Run C# code`
-   - inside the C# window, add the following inside `Execute()`:
-
-```cs
-string msg = args["message"].ToString();
-// Make sure to remove bad characters from the message, if you don't, users can break out of tellraw, and other commands
-msg = msg.Replace("\\", "");
-msg = msg.Replace("\"", "");
-
-string user = args["user"].ToString();
-
-// Set connection to the 0-based index of your Minecraft websocket client.
-CPH.WebsocketSend("Command say ["+user+"] " + msg, connection: 0);
-return true;
-```
-
-7. This will forward the message to the Minecraft server.
+# More Information coming soon!
