@@ -2,8 +2,27 @@
 
 ## Setting up the server
 
-1. Create a new Minecraft server running a version of Spigot
-   - currently only tested with 1.18.1
+1. Create a new Minecraft server running a version of Spigot, it should work on all spigot servers v1.13.2+.
+> This has been tested, and confirmed working, on:
+>  - **v1.13**:
+>      - Paper v1.13.2
+>  - **v1.14**:
+>      - Paper v1.14.4
+>  - **v1.15**:
+>      - Paper v1.15.2
+>  - **v1.16**:
+>      - Paper v1.16.5
+>  - **v1.17**:
+>      - Paper v1.17.1
+>  - **v1.18**:
+>      - Paper v1.18.1
+>      - Paper v1.18.2
+>      - Magma v1.18.2
+>  - **v1.19**:
+>      - Paper v1.19
+> <br />
+> Note: versions, and distributions not listed may work, but have not been tested.<br />If you wish to a specific distro/version tested, please ask in the <a href="//discord.streamer.bot/">StreamerBot Discord Server</a>.
+
 2. Put the [Plugin](https://github.com/KK964/Minecraft_Websocket_Intergration/) in the server's plugins folder, and restart the server.
 3. Set up the config file in the server's plugins folder.
 
