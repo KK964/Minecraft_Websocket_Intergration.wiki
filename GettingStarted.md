@@ -25,6 +25,20 @@
 
 2. Put the [Plugin](https://github.com/KK964/Minecraft_Websocket_Intergration/) in the server's plugins folder, and restart the server.
 3. Set up the config file in the server's plugins folder.
+> Host: The IP/Domain of the minecraft server
+>  - All incoming connections will need to connect through this supplied host.
+>    - Eg: `host: localhost`, `port: 8887`, then to connect to the server, use `ws://localhost:8887`
+> Port: The Port that the WebSocket Server will run on
+>  - If this port is already in use, it will throw a `java.net.BindException` Exception. If this occurs, please change the port in the config, and restart the server.
+> Debug: Toggle debug logs
+>  - If true, logs used to help debug will be printed in the server console.
+> Log Failed Auth: Log when a client fails authentication
+>  - If true, whenever a client attempts to connect, and fails to authenticate, a message will be logged in the server console.
+> Auth: The authentication token used to verify clients
+>  - When connecting, the client will be asked to authenticate, this token will need to be supplied as a response.
+>  - If this is left blank (`auth:`) then authentication will not be asked, or required.
+> Blacklist: Commands that are not allowed to be ran by clients
+
 
 ## Connecting to WebSocket Server
 
