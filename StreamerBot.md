@@ -31,7 +31,7 @@ In this guide, you will be setting up the 'basics' of connecting to the WebSocke
 
 ---
 
-[Actions Download](https://cdn.discordapp.com/attachments/947786720458465320/992424873337041006/SB_MC_Integration_Getting_Started.txt)
+[Actions Download](https://cdn.discordapp.com/attachments/947786720458465320/1010021286958878840/SB_MC_Integration_Getting_Started.txt)
 
 1. Import the actions above.
 2. Navigate to the `MC WS Message` action, you should see the following:
