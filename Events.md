@@ -34,7 +34,7 @@ These arguments are formatted the same for all events. In event descriptions it 
   - **x**: The x coordinate of the block
   - **y**: The y coordinate of the block
   - **z**: The z coordinate of the block
-  - **type**: The type of block, ex: `stone`
+  - **material**: The type of block, ex: `stone`
 - <a name="entity" href="#entity">**Entity**:</a>
   - **type**: The type of entity, ex: `creeper`
   - **name**: The name of the entity
